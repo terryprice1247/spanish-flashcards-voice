@@ -527,3 +527,33 @@ body.compact-mode .saved-library-actions {
 body.compact-mode .saved-library-actions button {
   width: 100% !important;
 }
+
+/* Conversation Mode */
+@media (min-width: 821px) {
+  .mode-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .mode-tabs .tab-btn { padding-inline: 8px; }
+}
+#conversationPanel [hidden] { display: none !important; }
+#conversationPanel button { min-width: 0; width: 100%; }
+.conv-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; }
+.conv-card { margin-top: 16px; }
+.conv-listen { text-align: center; padding: 15px 0 20px; }
+.conv-headphones { font-size: 2.5rem; }
+.conv-listen h3 { font-size: clamp(1.4rem, 4vw, 2rem); margin: 8px 0; }
+.conv-listen p { margin: 0; }
+.conv-buttons, .conv-ratings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.conv-primary { background: linear-gradient(180deg, #0284c7, #075985); border-color: #38bdf8; }
+.conv-reveal { font-size: clamp(1.15rem, 3vw, 1.65rem); text-align: center; line-height: 1.4; overflow-wrap: anywhere; margin: 14px 0 0; }
+.conv-answer { margin-top: 12px; padding: 16px; }
+.conv-answer p { text-align: center; }
+#convRevealAnswer { border-color: #64748b; }
+#convSpeakAnswer { margin-top: 8px; }
+#convProgress, #convStatus { margin-top: 10px; }
+body.compact-mode #conversationPanel .card-shell { margin-top: 10px; padding: 12px; }
+body.compact-mode #conversationPanel button, body.compact-mode #conversationPanel select { padding: 10px 7px; font-size: .85rem; }
+body.compact-mode .conv-listen { padding: 5px 0 10px; }
+@media (max-width: 420px) {
+  #conversationPanel .card-shell { padding: 14px; }
+  #conversationPanel button { padding: 11px 7px; font-size: .85rem; }
+  .conv-ratings { grid-template-columns: 1fr; }
+}
