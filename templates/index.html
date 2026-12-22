@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Spanish Flashcards Web</title>
-  <link rel="stylesheet" href="/static/style.css?v=saved-library-browser-backup-3">
+  <link rel="stylesheet" href="/static/style.css?v=conversation-1">
 
   <style>
     .tab-panel {
@@ -273,6 +273,7 @@
         <button class="tab-btn" type="button" data-tab="liveTranslatePanel">Live Translate</button>
         <button class="tab-btn" type="button" data-tab="shadowPanel">Shadow Mode</button>
         <button class="tab-btn" type="button" data-tab="savedPanel">Saved Phrases</button>
+        <button class="tab-btn" type="button" data-tab="conversationPanel">Conversation</button>
       </div>
 
       <section id="flashcardsPanel" class="tab-panel active">
@@ -482,6 +483,60 @@
             <span id="shadowSpanishBadge" class="mini-badge">Spanish: hidden</span>
           </div>
         </section>
+      </section>
+
+      <section id="conversationPanel" class="tab-panel" data-voice-enabled="{{ 'true' if voice_enabled else 'false' }}">
+        <h2 class="section-heading">Conversation Mode</h2>
+        <p class="section-subtitle">Listen, think of your reply out loud, then check it.</p>
+        <div class="conv-toolbar">
+          <label>Situation
+            <select id="convCategory"><option value="All">All situations</option></select>
+          </label>
+          <button id="convShuffle" type="button">Shuffle</button>
+        </div>
+        <section class="card-shell conv-card">
+          <div class="card-meta">
+            <span class="badge" id="convSituation"></span>
+            <span id="convCount"></span>
+          </div>
+          <div class="conv-listen">
+            <div class="conv-headphones" aria-hidden="true">🎧</div>
+            <h3>Listen and respond</h3>
+            <p class="muted">No subtitles until you ask.</p>
+          </div>
+          <div class="conv-buttons">
+            <button id="convPlay" class="conv-primary" type="button">🔊 Play question</button>
+            <button id="convSlow" type="button">Replay slower</button>
+          </div>
+          <div class="conv-buttons">
+            <button id="convRevealSpanish" aria-expanded="false" aria-controls="convSpanish" type="button">Reveal Spanish</button>
+            <button id="convRevealEnglish" aria-expanded="false" aria-controls="convEnglish" type="button">Reveal English</button>
+          </div>
+          <p id="convSpanish" class="conv-reveal" lang="es" hidden></p>
+          <p id="convEnglish" class="conv-reveal muted" hidden></p>
+        </section>
+        <section class="card-shell conv-answer">
+          <button id="convRevealAnswer" aria-expanded="false" aria-controls="convAnswer" type="button">Reveal a possible response</button>
+          <div id="convAnswer" hidden>
+            <p id="convAnswerSpanish" class="conv-reveal" lang="es"></p>
+            <p id="convAnswerEnglish" class="muted"></p>
+            <button id="convSpeakAnswer" type="button">🔊 Hear response</button>
+          </div>
+        </section>
+        <div class="conv-ratings">
+          <label>Listening (self-check)
+            <select id="convListenRating"><option value="">Not rated</option><option value="again">Practice again</option><option value="got">Understood unaided</option></select>
+          </label>
+          <label>Response (self-check)
+            <select id="convReplyRating"><option value="">Not rated</option><option value="again">Practice again</option><option value="got">Could answer unaided</option></select>
+          </label>
+        </div>
+        <div class="conv-buttons">
+          <button id="convPrev" type="button">◀ Previous</button>
+          <button id="convNext" class="conv-primary" type="button">Next question ▶</button>
+        </div>
+        <p id="convProgress" class="muted status"></p>
+        <p id="convStatus" class="muted status" role="status" aria-live="polite"></p>
       </section>
 
       <section id="savedPanel" class="tab-panel">
@@ -1781,6 +1836,7 @@ ${phrase.spanish}`
     sortModeSelect.addEventListener('change', () => refreshDeck(false));
 
     document.addEventListener('keydown', event => {
+      if (document.getElementById('conversationPanel').classList.contains('active')) return;
       const activeTag = document.activeElement?.tagName;
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) return;
 
@@ -1804,5 +1860,6 @@ ${phrase.spanish}`
       .then(() => loadSavedPhrasesFromServer())
       .then(() => handleDeckSourceChange());
   </script>
+  <script src="/static/conversation.js?v=1" defer></script>
 </body>
 </html>
